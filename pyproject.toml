@@ -23,6 +23,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py311"
+extend-exclude = ["tests/fixtures/sample_repo/shop/broken.py"]
 
 [tool.mypy]
 python_version = "3.11"

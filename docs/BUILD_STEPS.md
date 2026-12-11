@@ -42,9 +42,9 @@ A step is finished only when its checks pass **and** I can answer its "Understan
 
 | Step | Name | Status | Date done |
 |------|------|--------|-----------|
-| 0 | Setup | not started | |
-| 1 | Fixture repo | not started | |
-| 2 | Scanner | not started | |
+| 0 | Setup | done | 2026-12-11 |
+| 1 | Fixture repo | done | 2026-12-11 |
+| 2 | Scanner | done | 2026-12-11 |
 | 3 | Parser | not started | |
 | 4 | Database and writer | not started | |
 | 5 | Resolver | not started | |

@@ -1,5 +1,6 @@
 .venv/
 .env
+!/tests/fixtures/sample_repo/.env
 __pycache__/
 *.py[cod]
 .pytest_cache/
