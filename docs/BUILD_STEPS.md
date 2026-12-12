@@ -45,7 +45,7 @@ A step is finished only when its checks pass **and** I can answer its "Understan
 | 0 | Setup | done | 2026-12-11 |
 | 1 | Fixture repo | done | 2026-12-11 |
 | 2 | Scanner | done | 2026-12-11 |
-| 3 | Parser | not started | |
+| 3 | Parser | implemented; learning review pending | |
 | 4 | Database and writer | not started | |
 | 5 | Resolver | not started | |
 | 6 | First MCP tools | not started | |
