@@ -1,38 +1,19 @@
 """Set CODEINTEL_TEST_DB=1 and standard PG* variables for PostgreSQL tests."""
 
-from collections.abc import Iterator
 from dataclasses import replace
-import os
 from pathlib import Path
-from uuid import uuid4
 
 import psycopg
-from psycopg import sql
 from psycopg.rows import TupleRow
 import pytest
 
-from codeintel.index.db import connect, migrate, register_repository
+from codeintel.index.db import migrate, register_repository
 from codeintel.index.writer import write_file
 from codeintel.parsing.python_parser import parse_python
 from codeintel.scanner import scan_repository
 
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "sample_repo"
-
-
-@pytest.fixture
-def db() -> Iterator[psycopg.Connection[TupleRow]]:
-    if os.getenv("CODEINTEL_TEST_DB") != "1":
-        pytest.skip("Set CODEINTEL_TEST_DB=1 to run PostgreSQL integration tests")
-    schema = sql.Identifier("test_codeintel_" + uuid4().hex)
-    with connect() as conn:
-        conn.execute(sql.SQL("CREATE SCHEMA {}").format(schema))
-        try:
-            conn.execute(sql.SQL("SET search_path TO {}, public").format(schema))
-            migrate(conn)
-            yield conn
-        finally:
-            conn.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(schema))
 
 
 def test_repeat_index_and_cascades(db: psycopg.Connection[TupleRow]) -> None:

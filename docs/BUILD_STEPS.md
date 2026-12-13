@@ -47,9 +47,9 @@ A step is finished only when its checks pass **and** I can answer its "Understan
 | 2 | Scanner | done | 2026-12-11 |
 | 3 | Parser | implemented; learning review pending | |
 | 4 | Database and writer | implemented; learning review pending | |
-| 5 | Resolver | not started | |
-| 6 | First MCP tools | not started | |
-| 7 | Chunks and embeddings | not started | |
+| 5 | Resolver | implemented; learning review pending | |
+| 6 | First MCP tools | implemented; learning review pending | |
+| 7 | Chunks and embeddings | implemented; learning review pending | |
 | 8 | Retrieval | not started | |
 | 9 | Incremental re-indexing | not started | |
 | 10 | Benchmark | not started | |
