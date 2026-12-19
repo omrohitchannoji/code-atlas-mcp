@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+from datetime import timedelta
 import os
 from pathlib import Path
 import sys
@@ -11,7 +12,9 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-async def exercise(root: Path, symbol: str, path: str) -> list[str]:
+async def exercise(
+    root: Path, symbol: str, path: str, semantic_query: str | None = None
+) -> list[str]:
     env = {k: v for k, v in os.environ.items() if k.startswith("PG")}
     params = StdioServerParameters(
         command=sys.executable,
@@ -21,11 +24,19 @@ async def exercise(root: Path, symbol: str, path: str) -> list[str]:
     log = []
     async with (
         stdio_client(params) as (reader, writer),
-        ClientSession(reader, writer) as client,
+        ClientSession(
+            reader, writer, read_timeout_seconds=timedelta(seconds=120)
+        ) as client,
     ):
         await client.initialize()
         names = sorted(t.name for t in (await client.list_tools()).tools)
-        assert names == ["find_symbol", "get_file_dependencies", "read_file"]
+        assert names == [
+            "find_references",
+            "find_symbol",
+            "get_file_dependencies",
+            "read_file",
+            "search_code",
+        ]
         log.append("Connected via stdio: " + ", ".join(names))
 
         async def call(name: str, args: dict[str, Any]) -> Any:
@@ -55,6 +66,26 @@ async def exercise(root: Path, symbol: str, path: str) -> list[str]:
         log.append(
             f"get_file_dependencies({path}) -> {internal['target_path']} (line {internal['start_line']})"
         )
+        search = await call("search_code", {"query": symbol, "mode": "structural"})
+        assert search["results"][0]["symbol"] == hit["qualified_name"]
+        references = await call("find_references", {"symbol": hit["qualified_name"]})
+        log.append(
+            f"search_code({symbol}) -> {len(search['results'])} ranked locations"
+        )
+        log.append(f"find_references({symbol}) -> {len(references)} call sites")
+        if semantic_query:
+            for mode in ("keyword", "structural", "semantic", "hybrid"):
+                query = semantic_query if mode == "semantic" else symbol
+                found = await call(
+                    "search_code", {"query": query, "mode": mode, "limit": 5}
+                )
+                assert found["results"] and not found["warnings"], mode
+                assert any(
+                    item["symbol"] == hit["qualified_name"] for item in found["results"]
+                ), mode
+                log.append(
+                    f"{mode} search -> {found['results'][0]['symbol']} at rank 1"
+                )
         for name, args in [
             ("read_file", {"path": "../outside.py"}),
             ("read_file", {"path": str(root.resolve())}),
@@ -71,10 +102,15 @@ if __name__ == "__main__":
     parser.add_argument("symbol")
     parser.add_argument("path")
     parser.add_argument(
+        "--semantic-query", help="Also exercise all modes with real embeddings"
+    )
+    parser.add_argument(
         "--record", type=Path, help="Save an animated replay of verified responses"
     )
     args = parser.parse_args()
-    transcript = asyncio.run(exercise(args.root, args.symbol, args.path))
+    transcript = asyncio.run(
+        exercise(args.root, args.symbol, args.path, args.semantic_query)
+    )
     print("\n".join(transcript))
     if args.record:
         from PIL import Image, ImageDraw, ImageFont
@@ -82,7 +118,7 @@ if __name__ == "__main__":
         font = ImageFont.truetype("C:/Windows/Fonts/consola.ttf", 18)
         frames = []
         for count in range(1, len(transcript) + 1):
-            frame = Image.new("RGB", (1200, 260), (18, 24, 32))
+            frame = Image.new("RGB", (1400, 100 + len(transcript) * 38), (18, 24, 32))
             draw = ImageDraw.Draw(frame)
             draw.text(
                 (24, 20),

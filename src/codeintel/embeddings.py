@@ -5,6 +5,9 @@ import math
 from pathlib import Path
 from typing import Protocol
 
+# Load native NumPy libraries before MCP starts its Windows stdio threads.
+from fastembed import TextEmbedding
+
 from psycopg import Connection
 from psycopg.rows import TupleRow
 
@@ -29,7 +32,6 @@ class LocalBGE:
     version = REVISION
 
     def __init__(self) -> None:
-        from fastembed import TextEmbedding
         from huggingface_hub import snapshot_download
         from huggingface_hub.errors import LocalEntryNotFoundError
 

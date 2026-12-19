@@ -50,7 +50,7 @@ A step is finished only when its checks pass **and** I can answer its "Understan
 | 5 | Resolver | implemented; learning review pending | |
 | 6 | First MCP tools | implemented; learning review pending | |
 | 7 | Chunks and embeddings | implemented; learning review pending | |
-| 8 | Retrieval | not started | |
+| 8 | Retrieval | implemented; learning review pending | |
 | 9 | Incremental re-indexing | not started | |
 | 10 | Benchmark | not started | |
 | 11 | Finish (README + demo) | not started | |

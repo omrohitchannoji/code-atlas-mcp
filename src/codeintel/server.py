@@ -3,6 +3,7 @@
 import argparse
 from collections.abc import Iterator
 from contextlib import contextmanager
+from functools import lru_cache
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path, PureWindowsPath
@@ -15,6 +16,13 @@ from psycopg import Connection
 from psycopg.rows import TupleRow
 
 from codeintel.index.db import connect
+from codeintel.embeddings import LocalBGE
+from codeintel.retrieval import query_parameters
+from codeintel.retrieval.fusion import fuse_results
+from codeintel.retrieval.keyword import search_keyword
+from codeintel.retrieval.semantic import SemanticUnavailable, search_semantic
+from codeintel.retrieval.structural import find_references as retrieve_references
+from codeintel.retrieval.structural import search_structural
 from codeintel.scanner import DEFAULT_MAX_FILE_BYTES
 
 
@@ -42,6 +50,14 @@ def _path(root: Path, path: str) -> Path:
     if not resolved.is_relative_to(root) or resolved != entry.absolute():
         raise ValueError("Expected an indexed path inside the repository")
     return resolved
+
+
+@lru_cache(maxsize=1)
+def _embedding_provider() -> LocalBGE:
+    try:
+        return LocalBGE()
+    except Exception:
+        raise SemanticUnavailable("Local embedding model unavailable") from None
 
 
 def create_server(root: Path) -> FastMCP:
@@ -171,6 +187,67 @@ def create_server(root: Path) -> FastMCP:
             )
             for p, a, b, m, n, t in rows
         ]
+
+    @server.tool()
+    def search_code(
+        query: str,
+        mode: Literal["hybrid", "keyword", "semantic", "structural"] = "hybrid",
+        limit: int = 10,
+        path_prefix: str = "",
+    ) -> dict[str, Any]:
+        """Search code by words, meaning, or symbol names. Returns ranked source evidence.
+
+        Hybrid combines all modes and prioritizes named definitions. Warnings identify
+        unavailable semantic search. Use individual modes to compare retrieval behavior.
+        """
+        query_parameters(query, limit, path_prefix)
+        prefix = ""
+        if path_prefix:
+            relative = _path(root, path_prefix).relative_to(root).as_posix()
+            prefix = "" if relative == "." else relative
+        warnings: list[str] = []
+        modes_used: list[str] = []
+        ranked = []
+        with _session(root) as (conn, repo):
+            if mode in ("hybrid", "keyword"):
+                ranked.append(search_keyword(conn, repo, query, 80, prefix))
+                modes_used.append("keyword")
+            if mode in ("hybrid", "structural"):
+                ranked.append(search_structural(conn, repo, query, 80, prefix))
+                modes_used.append("structural")
+            if mode in ("hybrid", "semantic"):
+                try:
+                    model = conn.execute(
+                        "SELECT embedding_model FROM repositories WHERE id=%s", (repo,)
+                    ).fetchone()
+                    if not model or model[0] is None:
+                        raise SemanticUnavailable("Repository has no embedding model")
+                    ranked.append(
+                        search_semantic(
+                            conn, repo, query, _embedding_provider(), 80, prefix
+                        )
+                    )
+                    modes_used.append("semantic")
+                except SemanticUnavailable as exc:
+                    if mode == "semantic":
+                        raise
+                    warnings.append(str(exc))
+        hits = fuse_results(ranked, limit)
+        return {
+            "results": [hit.as_result(i) for i, hit in enumerate(hits, 1)],
+            "modes_used": modes_used,
+            "warnings": warnings,
+        }
+
+    @server.tool()
+    def find_references(symbol: str, limit: int = 20) -> list[dict[str, Any]]:
+        """Find indexed calls to a symbol, with source locations and resolution labels.
+
+        Prefer a qualified symbol name to avoid ambiguity. name_match indicates a
+        candidate method. Unresolved calls cannot be attributed to a definition.
+        """
+        with _session(root) as (conn, repo):
+            return retrieve_references(conn, repo, symbol, max(1, min(limit, 50)))
 
     return server
 

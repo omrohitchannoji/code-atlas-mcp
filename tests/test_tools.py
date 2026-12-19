@@ -49,6 +49,32 @@ def test_live_tool_limits_and_stale_files(
                 "find_symbol", {"name": "duplicate", "limit": 10000}
             )
             assert len(hits.structuredContent["result"]) == 25
+            for mode in ("keyword", "structural", "hybrid"):
+                search = await client.call_tool(
+                    "search_code", {"query": "duplicate", "mode": mode, "limit": 10000}
+                )
+                assert not search.isError
+                assert len(search.structuredContent["results"]) == 20
+                assert all(
+                    "path" in hit and "start_line" in hit and "end_line" in hit
+                    for hit in search.structuredContent["results"]
+                )
+                if mode == "hybrid":
+                    assert search.structuredContent["warnings"]
+                    assert search.structuredContent["modes_used"] == [
+                        "keyword",
+                        "structural",
+                    ]
+            for args in (
+                {"query": ""},
+                {"query": "duplicate", "path_prefix": "../outside"},
+                {"query": "duplicate", "mode": "invalid"},
+                {"query": "duplicate", "mode": "semantic"},
+            ):
+                assert (await client.call_tool("search_code", args)).isError
+            assert (
+                await client.call_tool("find_references", {"symbol": "duplicate"})
+            ).isError
             for args in (
                 {"path": "../secret.py"},
                 {"path": "C:/secret.py"},
