@@ -18,8 +18,66 @@ def _module(source: str, path: str, module: str, level: int) -> str | None:
     return ".".join([*parts[: len(parts) - level + 1], *([module] if module else [])])
 
 
-def resolve_repository(conn: Connection[TupleRow], repo_id: int) -> None:
-    """Refresh import destinations and caller-to-target edges for one repository."""
+def affected_files(
+    conn: Connection[TupleRow], repo_id: int, changed_paths: set[str]
+) -> set[int]:
+    """Find dependent file IDs. Union results taken before and after file writes.
+
+    The first snapshot preserves dependencies lost by cascading deletes. The
+    second catches newly available imports and changed method-name candidates.
+    Paths must come from the validated scan or this repository's stored files.
+    """
+    modules: set[str] = set()
+    for path in changed_paths:
+        parts = PurePosixPath(path).with_suffix("").parts
+        name = ".".join(parts[:-1] if parts[-1] == "__init__" else parts)
+        modules.add(name)
+        if path.startswith("src/"):
+            modules.add(name.removeprefix("src."))
+    files = conn.execute(
+        "SELECT id,module_name,rel_path FROM files WHERE repo_id=%s", (repo_id,)
+    ).fetchall()
+    names = {fid: (module, path) for fid, module, path in files}
+    changed = {fid for fid, _, path in files if path in changed_paths}
+    affected = set(changed)
+    for fid, module, path in files:
+        aliases = {module}
+        if path.startswith("src/"):
+            aliases.add(module.removeprefix("src."))
+        if aliases & modules:
+            affected.add(fid)
+    for fid, raw, imported, level, destination in conn.execute(
+        """SELECT i.file_id,i.module,i.imported_name,i.relative_level,i.resolved_file_id
+           FROM imports i JOIN files f ON f.id=i.file_id WHERE f.repo_id=%s""",
+        (repo_id,),
+    ):
+        base = _module(*names[fid], raw, level)
+        target = ".".join(filter(None, (base, imported))) if base is not None else None
+        if destination in changed or base in modules or target in modules:
+            affected.add(fid)
+    methods = {
+        name
+        for (name,) in conn.execute(
+            """SELECT s.name FROM symbols s JOIN files f ON f.id=s.file_id
+               WHERE f.repo_id=%s AND s.file_id=ANY(%s) AND s.kind='method'""",
+            (repo_id, list(changed)),
+        )
+    }
+    for fid, called, target_file in conn.execute(
+        """SELECT r.file_id,r.target_name,s.file_id FROM symbol_refs r
+           JOIN files f ON f.id=r.file_id LEFT JOIN symbols s ON s.id=r.target_symbol_id
+           WHERE f.repo_id=%s""",
+        (repo_id,),
+    ):
+        if target_file in changed or ("." in called and called.rsplit(".", 1)[1] in methods):
+            affected.add(fid)
+    return affected
+
+
+def resolve_repository(
+    conn: Connection[TupleRow], repo_id: int, file_ids: set[int] | None = None
+) -> None:
+    """Refresh selected files using the whole repository's symbols; None means all."""
     with conn.transaction():
         if not conn.execute(
             "SELECT id FROM repositories WHERE id=%s FOR UPDATE", (repo_id,)
@@ -33,6 +91,7 @@ def resolve_repository(conn: Connection[TupleRow], repo_id: int) -> None:
             if path.startswith("src/") and module.startswith("src."):
                 modules.setdefault(module.removeprefix("src."), fid)
         names = {fid: (module, path) for fid, module, path in files}
+        selected = set(names) if file_ids is None else set(names) & file_ids
         symbols: dict[str, list[int]] = defaultdict(list)
         methods: dict[str, list[int]] = defaultdict(list)
         scopes: dict[int, tuple[str, int | None, str]] = {}
@@ -54,6 +113,8 @@ def resolve_repository(conn: Connection[TupleRow], repo_id: int) -> None:
                JOIN files f ON f.id=i.file_id WHERE f.repo_id=%s""",
             (repo_id,),
         ).fetchall():
+            if fid not in selected:
+                continue
             base = _module(*names[fid], raw, level)
             target = (
                 ".".join(filter(None, (base, imported))) if base is not None else None
@@ -76,6 +137,8 @@ def resolve_repository(conn: Connection[TupleRow], repo_id: int) -> None:
                JOIN files f ON f.id=r.file_id WHERE f.repo_id=%s""",
             (repo_id,),
         ).fetchall():
+            if fid not in selected:
+                continue
             ids: list[int] = []
             resolution = "unresolved"
             parts = called.split(".")
