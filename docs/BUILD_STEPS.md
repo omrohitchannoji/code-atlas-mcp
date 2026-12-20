@@ -53,7 +53,7 @@ A step is finished only when its checks pass **and** I can answer its "Understan
 | 8 | Retrieval | implemented; learning review pending | |
 | 9 | Incremental re-indexing | done | 2026-12-20 |
 | 10 | Benchmark | done | 2026-12-20 |
-| 11 | Finish (README + demo) | not started | |
+| 11 | Finish (README + demo) | done | 2026-12-20 |
 
 ---
 

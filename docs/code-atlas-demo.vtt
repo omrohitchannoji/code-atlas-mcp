@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:11.000
+Let's trace a Python function with Code Atlas. We'll find calculate total,
+identify its callers, and refresh the index after an edit.
+
+00:00:11.500 --> 00:00:27.000
+We start with a temporary copy of the sample shop repository. The indexing
+command scans the Python files and stores definitions, call sites, and code
+chunks in PostgreSQL. It reads the source without running the sample.
+
+00:00:27.500 --> 00:00:44.000
+The MCP client calls find symbol with calculate total. The server returns
+shop slash pricing dot P Y, lines one through two. We can read that exact
+range to see the function multiplying price by quantity.
+
+00:00:44.500 --> 00:01:04.000
+Next we pass the fully qualified name to find references. The index gives us
+two call sites, one in checkout and one in receipt. Both are labeled import
+resolved because the resolver used the imports to link the calls to this
+definition.
+
+00:01:04.500 --> 00:01:20.000
+Now add a comment above the function and save pricing dot P Y. The function
+behaves the same, but its definition moves down one line. The stored
+location needs to be refreshed.
+
+00:01:20.500 --> 00:01:41.000
+Run reindex on the same repository. It compares file hashes and updates the
+one changed file, while skipping four unchanged files. Because the
+function's chunk text stays the same, it also reuses the existing embedding.
+
+00:01:41.500 --> 00:02:00.000
+Call find symbol again. The definition now points to lines two through
+three. Find references still returns the same two callers. That's the
+workflow: get a source location, follow its references, and refresh the
+index when the code changes.
