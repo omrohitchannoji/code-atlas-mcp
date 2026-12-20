@@ -22,13 +22,16 @@ def fuse_results(
             scores[key] = scores.get(key, 0.0) + 1 / (60 + rank)
             if key in hits:
                 methods = tuple(sorted(set(hits[key].matched_by + hit.matched_by)))
-                hits[key] = replace(hits[key], matched_by=methods)
+                hits[key] = replace(
+                    hits[key], matched_by=methods,
+                    explicit_symbol=hits[key].explicit_symbol or hit.explicit_symbol,
+                )
             else:
                 hits[key] = hit
     ordered = sorted(
         hits,
         key=lambda key: (
-            -(prioritize_structural and "structural" in hits[key].matched_by),
+            -(prioritize_structural and hits[key].explicit_symbol),
             -scores[key],
             key,
         ),

@@ -14,6 +14,7 @@ class SearchHit:
     symbol: str
     snippet: str
     matched_by: tuple[str, ...]
+    explicit_symbol: bool = False
 
     @property
     def location(self) -> tuple[str, int, int]:

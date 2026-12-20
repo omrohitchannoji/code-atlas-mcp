@@ -64,6 +64,11 @@ def test_keyword_structural_and_prefixes(
     assert [(h.path, h.start_line, h.end_line) for h in hits] == [
         ("shop/checkout.py", 5, 7)
     ]
+    partial_name = search_structural(db, repo, "Where is Checkout.quote defined?")
+    assert partial_name == hits
+    assert partial_name[0].explicit_symbol
+    assert search_structural(db, repo, "Find `quote` in this repo")[0].explicit_symbol
+    assert not search_structural(db, repo, "Where does it calculate a quote?")[0].explicit_symbol
     assert search_keyword(db, repo, "calculate", path_prefix="shop/pricing.py")
     assert search_keyword(db, repo, "calculate", path_prefix="shop/price") == []
     assert search_keyword(db, repo, "calculate", path_prefix="shop/%") == []
@@ -160,11 +165,22 @@ def test_fusion_consensus_deduplication_and_structural_priority() -> None:
     assert fuse_results([[a, b], [a, a, a, b]]) == fuse_results([[a, b], [a, b]])
     named = replace(a, start_line=2, end_line=4, matched_by=("structural",))
     result = fuse_results([[a, b], [c, b], [named]])
+    assert result[0] == b
+    named = replace(named, explicit_symbol=True)
+    result = fuse_results([[a, b], [c, b], [named]])
     assert result[0] == named
     assert a not in result
     assert len(fuse_results([[a, b]], limit=0)) == 1
     assert fuse_results([]) == []
     assert len(replace(a, snippet="x" * 10000).as_result(1)["snippet"]) == 2000
+
+
+def test_generic_structural_matches_do_not_crowd_out_a_callback_definition() -> None:
+    generic = [SearchHit(f"tests/hooks_{i}.py", 1, 2, f"tests.hooks_{i}.hook",
+                         "", ("structural",)) for i in range(5)]
+    expected = SearchHit("models.py", 20, 29, "models.RequestHooksMixin.register_hook",
+                         "", ("semantic",))
+    assert expected in fuse_results([generic, [expected]], limit=5)
 
 
 @pytest.mark.parametrize("query", ["", "  ", "x" * 513, "a\x00b"])

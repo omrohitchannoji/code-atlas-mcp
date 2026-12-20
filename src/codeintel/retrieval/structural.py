@@ -17,25 +17,35 @@ def search_structural(
     path_prefix: str = "",
 ) -> list[SearchHit]:
     params = query_parameters(query, limit, path_prefix)
-    params.update(
-        repo=repo, names=re.findall(r"[^\W\d]\w*(?:\.[^\W\d]\w*)*", params["query"])
-    )
+    identifier = r"[^\W\d]\w*(?:\.[^\W\d]\w*)*"
+    names = re.findall(identifier, params["query"])
+    explicit_names = re.findall(rf"`({identifier})`", params["query"])
+    if re.fullmatch(identifier, params["query"]):
+        explicit_names.append(params["query"])
+    params.update(repo=repo, names=names, explicit_names=explicit_names,
+                  dotted=[name for name in names if "." in name])
     rows = conn.execute(
         """SELECT f.rel_path,s.start_line,s.end_line,s.qualified_name,
-                  left(coalesce(c.content,s.signature,''),2000)
+                  left(coalesce(c.content,s.signature,''),2000),m.explicit_symbol
            FROM symbols s JOIN files f ON f.id=s.file_id
+           CROSS JOIN LATERAL (SELECT s.name=ANY(%(explicit_names)s)
+                 OR EXISTS (SELECT 1 FROM unnest(%(dotted)s::text[]) AS d(name)
+                            WHERE s.qualified_name=d.name
+                               OR right(s.qualified_name,length(d.name)+1)='.' || d.name)
+                 AS explicit_symbol) m
            LEFT JOIN LATERAL (SELECT content FROM chunks WHERE symbol_id=s.id
                              ORDER BY start_line,end_line,id LIMIT 1) c ON true
-           WHERE f.repo_id=%(repo)s AND (s.name=ANY(%(names)s) OR s.qualified_name=ANY(%(names)s))
+           WHERE f.repo_id=%(repo)s AND (s.name=ANY(%(names)s) OR m.explicit_symbol)
              AND (%(prefix)s='' OR f.rel_path=%(prefix)s
                   OR starts_with(f.rel_path,%(prefix)s || '/'))
            ORDER BY (s.qualified_name=%(query)s) DESC,
-                    (s.name=%(query)s) DESC,f.rel_path,s.start_line,s.id LIMIT %(limit)s""",
+                    m.explicit_symbol DESC,(s.name=%(query)s) DESC,
+                    f.rel_path,s.start_line,s.id LIMIT %(limit)s""",
         params,
     ).fetchall()
     return [
-        SearchHit(p, a, b, name, snippet, ("structural",))
-        for p, a, b, name, snippet in rows
+        SearchHit(p, a, b, name, snippet, ("structural",), explicit_symbol=explicit)
+        for p, a, b, name, snippet, explicit in rows
     ]
 
 

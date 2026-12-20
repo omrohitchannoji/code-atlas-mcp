@@ -1,0 +1,3645 @@
+{
+  "commit": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+  "parser_version": "tree-sitter/0.25.2 tree-sitter-python/0.25.0 extractor/1",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_version": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "top_k": 5,
+  "questions": [
+    {
+      "id": "Q01",
+      "query": "Where is Session.prepare_request defined?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.Session.prepare_request",
+      "start_line": 457,
+      "end_line": 498
+    },
+    {
+      "id": "Q02",
+      "query": "Where does Requests reuse a response's redirect destination to build and send the next request?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.SessionRedirectMixin.resolve_redirects",
+      "start_line": 159,
+      "end_line": 280
+    },
+    {
+      "id": "Q03",
+      "query": "Where does Requests turn an HTTP 4xx or 5xx response into an exception when the caller asks it to check the status?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.Response.raise_for_status",
+      "start_line": 999,
+      "end_line": 1026
+    },
+    {
+      "id": "Q04",
+      "query": "Where does registering a callback append it to the request's list for that hook event?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.RequestHooksMixin.register_hook",
+      "start_line": 207,
+      "end_line": 216
+    },
+    {
+      "id": "Q05",
+      "query": "Where does Requests turn a two-item connection and read timeout tuple into an urllib3 timeout object?",
+      "path": "src/requests/adapters.py",
+      "symbol": "src.requests.adapters.HTTPAdapter.send",
+      "start_line": 590,
+      "end_line": 696
+    },
+    {
+      "id": "Q06",
+      "query": "Where is Session.close defined?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.Session.close",
+      "start_line": 794,
+      "end_line": 797
+    },
+    {
+      "id": "Q07",
+      "query": "Where does a session register an adapter for a URL prefix and keep longer prefixes ahead of shorter ones?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.Session.mount",
+      "start_line": 799,
+      "end_line": 808
+    },
+    {
+      "id": "Q08",
+      "query": "Where does Requests choose a transport adapter by matching the request URL against the session's registered prefixes?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.Session.get_adapter",
+      "start_line": 781,
+      "end_line": 792
+    },
+    {
+      "id": "Q09",
+      "query": "Where does Requests decide whether to strip the Authorization header when a redirect changes the URL?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.SessionRedirectMixin.should_strip_auth",
+      "start_line": 127,
+      "end_line": 157
+    },
+    {
+      "id": "Q10",
+      "query": "Where does Requests change a redirected POST to a GET for an HTTP 302 response?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.SessionRedirectMixin.rebuild_method",
+      "start_line": 333,
+      "end_line": 353
+    },
+    {
+      "id": "Q11",
+      "query": "Where does a session combine environment proxies and certificate settings with the settings supplied for a request?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.Session.merge_environment_settings",
+      "start_line": 750,
+      "end_line": 779
+    },
+    {
+      "id": "Q12",
+      "query": "Where does a session extract and decode a redirect's Location header?",
+      "path": "src/requests/sessions.py",
+      "symbol": "src.requests.sessions.SessionRedirectMixin.get_redirect_target",
+      "start_line": 107,
+      "end_line": 125
+    },
+    {
+      "id": "Q13",
+      "query": "Where is PreparedRequest.copy defined?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.PreparedRequest.copy",
+      "start_line": 382,
+      "end_line": 391
+    },
+    {
+      "id": "Q14",
+      "query": "Where does a prepared request reject a URL whose scheme is missing?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.PreparedRequest.prepare_url",
+      "start_line": 409,
+      "end_line": 481
+    },
+    {
+      "id": "Q15",
+      "query": "Where does a prepared request choose between JSON serialization, multipart encoding, and form encoding for its body?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.PreparedRequest.prepare_body",
+      "start_line": 494,
+      "end_line": 570
+    },
+    {
+      "id": "Q16",
+      "query": "Where does Requests apply authentication to a prepared request and then recompute its Content-Length?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.PreparedRequest.prepare_auth",
+      "start_line": 588,
+      "end_line": 608
+    },
+    {
+      "id": "Q17",
+      "query": "Where does Response.iter_content read chunks from the underlying response stream?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.Response.iter_content",
+      "start_line": 799,
+      "end_line": 855
+    },
+    {
+      "id": "Q18",
+      "query": "Where does Requests preserve the tail of a partial line between chunks when iterating over response lines?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.Response.iter_lines",
+      "start_line": 857,
+      "end_line": 888
+    },
+    {
+      "id": "Q19",
+      "query": "Where does Requests decode a response body as JSON and wrap a JSON parsing failure in its own exception type?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.Response.json",
+      "start_line": 947,
+      "end_line": 980
+    },
+    {
+      "id": "Q20",
+      "query": "Where does reading Response.content gather and cache the body bytes?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.Response.content",
+      "start_line": 890,
+      "end_line": 907
+    },
+    {
+      "id": "Q21",
+      "query": "Where does Requests release the underlying connection when closing a response?",
+      "path": "src/requests/models.py",
+      "symbol": "src.requests.models.Response.close",
+      "start_line": 1028,
+      "end_line": 1039
+    },
+    {
+      "id": "Q22",
+      "query": "Where does the HTTP adapter copy the raw urllib3 response's status, headers, and cookies into a Requests response object?",
+      "path": "src/requests/adapters.py",
+      "symbol": "src.requests.adapters.HTTPAdapter.build_response",
+      "start_line": 336,
+      "end_line": 371
+    },
+    {
+      "id": "Q23",
+      "query": "Where does HTTPAdapter initialize its urllib3 connection pool manager?",
+      "path": "src/requests/adapters.py",
+      "symbol": "src.requests.adapters.HTTPAdapter.init_poolmanager",
+      "start_line": 216,
+      "end_line": 240
+    },
+    {
+      "id": "Q24",
+      "query": "Where does the HTTP adapter translate urllib3 read timeout errors into Requests exceptions?",
+      "path": "src/requests/adapters.py",
+      "symbol": "src.requests.adapters.HTTPAdapter.send",
+      "start_line": 590,
+      "end_line": 696
+    },
+    {
+      "id": "Q25",
+      "query": "Where does Requests choose an absolute URL or a path-only URL when forwarding a request through a proxy?",
+      "path": "src/requests/adapters.py",
+      "symbol": "src.requests.adapters.HTTPAdapter.request_url",
+      "start_line": 523,
+      "end_line": 553
+    },
+    {
+      "id": "Q26",
+      "query": "Where does Requests build the Basic authentication header from a username and password?",
+      "path": "src/requests/auth.py",
+      "symbol": "src.requests.auth._basic_auth_str",
+      "start_line": 25,
+      "end_line": 66
+    },
+    {
+      "id": "Q27",
+      "query": "Where does Digest authentication respond to a 401 challenge by sending a new request?",
+      "path": "src/requests/auth.py",
+      "symbol": "src.requests.auth.HTTPDigestAuth.handle_401",
+      "start_line": 241,
+      "end_line": 283
+    },
+    {
+      "id": "Q28",
+      "query": "Where does Requests decide whether a URL should bypass proxies based on the no_proxy setting?",
+      "path": "src/requests/utils.py",
+      "symbol": "src.requests.utils.should_bypass_proxies",
+      "start_line": 755,
+      "end_line": 813
+    },
+    {
+      "id": "Q29",
+      "query": "Where does Requests pick a response encoding based on the Content-Type header?",
+      "path": "src/requests/utils.py",
+      "symbol": "src.requests.utils.get_encoding_from_headers",
+      "start_line": 529,
+      "end_line": 551
+    },
+    {
+      "id": "Q30",
+      "query": "Where does Requests run callbacks registered for a named hook event and pass along each callback's replacement value?",
+      "path": "src/requests/hooks.py",
+      "symbol": "src.requests.hooks.dispatch_hook",
+      "start_line": 22,
+      "end_line": 33
+    }
+  ],
+  "results": [
+    {
+      "question_id": "Q01",
+      "mode": "keyword",
+      "latency_ms": 136.83600000149454,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.prepare_request",
+          "start_line": 457,
+          "end_line": 483
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.prepare_request",
+          "start_line": 484,
+          "end_line": 498
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_respect_proxy_env_on_send_session_prepared_request",
+          "start_line": 614,
+          "end_line": 620
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepared_from_session",
+          "start_line": 1205,
+          "end_line": 1220
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepared_request_is_pickleable",
+          "start_line": 1524,
+          "end_line": 1536
+        }
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "mode": "semantic",
+      "latency_ms": 22.763500001019565,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.prepare_request",
+          "start_line": 457,
+          "end_line": 483
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.prepare_request",
+          "start_line": 484,
+          "end_line": 498
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.prepare",
+          "start_line": 351,
+          "end_line": 377
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 313,
+          "end_line": 345
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Request.prepare",
+          "start_line": 295,
+          "end_line": 310
+        }
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "mode": "structural",
+      "latency_ms": 20.133099998929538,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.prepare_request",
+          "start_line": 457,
+          "end_line": 498
+        }
+      ]
+    },
+    {
+      "question_id": "Q01",
+      "mode": "hybrid",
+      "latency_ms": 162.95280000122148,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.prepare_request",
+          "start_line": 457,
+          "end_line": 498
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 313,
+          "end_line": 345
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 346,
+          "end_line": 383
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepared_from_session",
+          "start_line": 1205,
+          "end_line": 1220
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 384,
+          "end_line": 415
+        }
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "mode": "keyword",
+      "latency_ms": 20.571499997458886,
+      "hits": []
+    },
+    {
+      "question_id": "Q02",
+      "mode": "semantic",
+      "latency_ms": 25.493199998891214,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.send",
+          "start_line": 731,
+          "end_line": 748
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 2255,
+          "end_line": 2274
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 257,
+          "end_line": 287
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.rebuild_method",
+          "start_line": 333,
+          "end_line": 353
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.resolve_redirects",
+          "start_line": 191,
+          "end_line": 214
+        }
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "mode": "structural",
+      "latency_ms": 8.781399999861605,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.BaseAdapter.send",
+          "start_line": 119,
+          "end_line": 136
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 590,
+          "end_line": 696
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.next",
+          "start_line": 784,
+          "end_line": 787
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "mode": "hybrid",
+      "latency_ms": 59.244799998850795,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.next",
+          "start_line": 784,
+          "end_line": 787
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.RedirectSession.send",
+          "start_line": 2563,
+          "end_line": 2565
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.BaseAdapter.send",
+          "start_line": 119,
+          "end_line": 136
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.send",
+          "start_line": 731,
+          "end_line": 748
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 590,
+          "end_line": 696
+        }
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "mode": "keyword",
+      "latency_ms": 24.09550000083982,
+      "hits": []
+    },
+    {
+      "question_id": "Q03",
+      "mode": "semantic",
+      "latency_ms": 29.871599999751197,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_HTTP_200_OK_GET_WITH_MIXED_PARAMS",
+          "start_line": 366,
+          "end_line": 372
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1575,
+          "end_line": 1603
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1453,
+          "end_line": 1483
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.raise_for_status",
+          "start_line": 999,
+          "end_line": 1026
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_HTTP_200_OK_GET_WITH_PARAMS",
+          "start_line": 358,
+          "end_line": 364
+        }
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "mode": "structural",
+      "latency_ms": 8.256000000983477,
+      "hits": []
+    },
+    {
+      "question_id": "Q03",
+      "mode": "hybrid",
+      "latency_ms": 82.7090999991924,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_HTTP_200_OK_GET_WITH_MIXED_PARAMS",
+          "start_line": 366,
+          "end_line": 372
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1575,
+          "end_line": 1603
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1453,
+          "end_line": 1483
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.raise_for_status",
+          "start_line": 999,
+          "end_line": 1026
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_HTTP_200_OK_GET_WITH_PARAMS",
+          "start_line": 358,
+          "end_line": 364
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "mode": "keyword",
+      "latency_ms": 23.397500001010485,
+      "hits": []
+    },
+    {
+      "question_id": "Q04",
+      "mode": "semantic",
+      "latency_ms": 26.295499999832828,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.RequestHooksMixin.register_hook",
+          "start_line": 207,
+          "end_line": 216
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/hooks.py",
+          "symbol": "src.requests.hooks.default_hooks",
+          "start_line": 15,
+          "end_line": 16
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 624,
+          "end_line": 637
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 346,
+          "end_line": 383
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks",
+          "start_line": 1166,
+          "end_line": 1175
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "mode": "structural",
+      "latency_ms": 9.339799998997478,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_hooks.py",
+          "symbol": "tests.test_hooks.hook",
+          "start_line": 6,
+          "end_line": 7
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_hook_receives_request_arguments.hook",
+          "start_line": 1157,
+          "end_line": 1159
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks.hook",
+          "start_line": 1167,
+          "end_line": 1168
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "mode": "hybrid",
+      "latency_ms": 56.61779999718419,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks.hook",
+          "start_line": 1167,
+          "end_line": 1168
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_hook_receives_request_arguments.hook",
+          "start_line": 1157,
+          "end_line": 1159
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepared_request_hook.hook",
+          "start_line": 1192,
+          "end_line": 1194
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.RequestHooksMixin.register_hook",
+          "start_line": 207,
+          "end_line": 216
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "mode": "keyword",
+      "latency_ms": 22.119500001281267,
+      "hits": []
+    },
+    {
+      "question_id": "Q05",
+      "mode": "semantic",
+      "latency_ms": 25.768399998923996,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout.test_read_timeout",
+          "start_line": 2515,
+          "end_line": 2523
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 641,
+          "end_line": 672
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout",
+          "start_line": 2531,
+          "end_line": 2549
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout",
+          "start_line": 2483,
+          "end_line": 2503
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 610,
+          "end_line": 640
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "mode": "structural",
+      "latency_ms": 7.5527000008150935,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_POSTBIN_SEEKED_OBJECT_WITH_NO_ITER.TestStream.read",
+          "start_line": 841,
+          "end_line": 848
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "mode": "hybrid",
+      "latency_ms": 57.614000001194654,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_POSTBIN_SEEKED_OBJECT_WITH_NO_ITER.TestStream.read",
+          "start_line": 841,
+          "end_line": 848
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout.test_read_timeout",
+          "start_line": 2515,
+          "end_line": 2523
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 641,
+          "end_line": 672
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout",
+          "start_line": 2531,
+          "end_line": 2549
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout",
+          "start_line": 2483,
+          "end_line": 2503
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "mode": "keyword",
+      "latency_ms": 112.95370000152616,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_close_proxy_clear",
+          "start_line": 2155,
+          "end_line": 2164
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "mode": "semantic",
+      "latency_ms": 21.76070000132313,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.close",
+          "start_line": 794,
+          "end_line": 797
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.__exit__",
+          "start_line": 454,
+          "end_line": 455
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 44,
+          "end_line": 59
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 356,
+          "end_line": 399
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_close_proxy_clear",
+          "start_line": 2155,
+          "end_line": 2164
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "mode": "structural",
+      "latency_ms": 17.230199999175966,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.close",
+          "start_line": 794,
+          "end_line": 797
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "mode": "hybrid",
+      "latency_ms": 157.20100000180537,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.close",
+          "start_line": 794,
+          "end_line": 797
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_close_proxy_clear",
+          "start_line": 2155,
+          "end_line": 2164
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.__exit__",
+          "start_line": 454,
+          "end_line": 455
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 44,
+          "end_line": 59
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 356,
+          "end_line": 399
+        }
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "mode": "keyword",
+      "latency_ms": 251.63719999909517,
+      "hits": []
+    },
+    {
+      "question_id": "Q07",
+      "mode": "semantic",
+      "latency_ms": 30.796999999438412,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 799,
+          "end_line": 816
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_without_trailing_slash",
+          "start_line": 1710,
+          "end_line": 1721
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching",
+          "start_line": 1651,
+          "end_line": 1673
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_with_trailing_slash",
+          "start_line": 1697,
+          "end_line": 1708
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.get_adapter",
+          "start_line": 781,
+          "end_line": 792
+        }
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "mode": "structural",
+      "latency_ms": 7.694799998716917,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        }
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "mode": "hybrid",
+      "latency_ms": 306.33169999782695,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 799,
+          "end_line": 816
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_without_trailing_slash",
+          "start_line": 1710,
+          "end_line": 1721
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching",
+          "start_line": 1651,
+          "end_line": 1673
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_with_trailing_slash",
+          "start_line": 1697,
+          "end_line": 1708
+        }
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "mode": "keyword",
+      "latency_ms": 292.0159999994212,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching_mixed_case",
+          "start_line": 1675,
+          "end_line": 1683
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching",
+          "start_line": 1651,
+          "end_line": 1673
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching_is_case_insensitive",
+          "start_line": 1685,
+          "end_line": 1695
+        }
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "mode": "semantic",
+      "latency_ms": 27.593399998295354,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1692,
+          "end_line": 1719
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching",
+          "start_line": 1651,
+          "end_line": 1673
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching_mixed_case",
+          "start_line": 1675,
+          "end_line": 1683
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_transport_adapter_ordering",
+          "start_line": 1645,
+          "end_line": 1649
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 799,
+          "end_line": 816
+        }
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "mode": "structural",
+      "latency_ms": 8.31579999794485,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        }
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "mode": "hybrid",
+      "latency_ms": 367.5448999965738,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching_mixed_case",
+          "start_line": 1675,
+          "end_line": 1683
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching",
+          "start_line": 1651,
+          "end_line": 1673
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_get_adapter_prefix_matching_is_case_insensitive",
+          "start_line": 1685,
+          "end_line": 1695
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "mode": "keyword",
+      "latency_ms": 253.99049999759882,
+      "hits": []
+    },
+    {
+      "question_id": "Q09",
+      "mode": "semantic",
+      "latency_ms": 25.15299999868148,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.should_strip_auth",
+          "start_line": 127,
+          "end_line": 148
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1894,
+          "end_line": 1922
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 288,
+          "end_line": 314
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.should_strip_auth",
+          "start_line": 149,
+          "end_line": 157
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_auth_is_stripped_on_http_downgrade",
+          "start_line": 1882,
+          "end_line": 1892
+        }
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "mode": "structural",
+      "latency_ms": 9.811799998715287,
+      "hits": []
+    },
+    {
+      "question_id": "Q09",
+      "mode": "hybrid",
+      "latency_ms": 354.7147999997833,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.should_strip_auth",
+          "start_line": 127,
+          "end_line": 148
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1894,
+          "end_line": 1922
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 288,
+          "end_line": 314
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.should_strip_auth",
+          "start_line": 149,
+          "end_line": 157
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_auth_is_stripped_on_http_downgrade",
+          "start_line": 1882,
+          "end_line": 1892
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "mode": "keyword",
+      "latency_ms": 43.01889999987907,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_302_changes_post_to_get",
+          "start_line": 282,
+          "end_line": 287
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_302_doesnt_change_head_to_get",
+          "start_line": 289,
+          "end_line": 294
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_301_changes_post_to_get",
+          "start_line": 267,
+          "end_line": 272
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_303_changes_post_to_get",
+          "start_line": 296,
+          "end_line": 301
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_301_doesnt_change_head_to_get",
+          "start_line": 274,
+          "end_line": 280
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "mode": "semantic",
+      "latency_ms": 33.30239999922924,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_302_changes_post_to_get",
+          "start_line": 282,
+          "end_line": 287
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 341,
+          "end_line": 353
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_301_changes_post_to_get",
+          "start_line": 267,
+          "end_line": 272
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_302_doesnt_change_head_to_get",
+          "start_line": 289,
+          "end_line": 294
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_HTTP_302_ALLOW_REDIRECT_GET",
+          "start_line": 212,
+          "end_line": 216
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "mode": "structural",
+      "latency_ms": 8.632199998828582,
+      "hits": []
+    },
+    {
+      "question_id": "Q10",
+      "mode": "hybrid",
+      "latency_ms": 82.81450000140467,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_302_changes_post_to_get",
+          "start_line": 282,
+          "end_line": 287
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_302_doesnt_change_head_to_get",
+          "start_line": 289,
+          "end_line": 294
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_301_changes_post_to_get",
+          "start_line": 267,
+          "end_line": 272
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_http_303_changes_post_to_get",
+          "start_line": 296,
+          "end_line": 301
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_HTTP_302_ALLOW_REDIRECT_GET",
+          "start_line": 212,
+          "end_line": 216
+        }
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "mode": "keyword",
+      "latency_ms": 44.23350000070059,
+      "hits": []
+    },
+    {
+      "question_id": "Q11",
+      "mode": "semantic",
+      "latency_ms": 29.446599997754674,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.merge_environment_settings",
+          "start_line": 750,
+          "end_line": 776
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.merge_environment_settings",
+          "start_line": 777,
+          "end_line": 779
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 400,
+          "end_line": 423
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 556,
+          "end_line": 591
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_env_cert_bundles",
+          "start_line": 985,
+          "end_line": 1016
+        }
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "mode": "structural",
+      "latency_ms": 9.754599999723723,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        }
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "mode": "hybrid",
+      "latency_ms": 83.9455999994243,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.merge_environment_settings",
+          "start_line": 750,
+          "end_line": 776
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.merge_environment_settings",
+          "start_line": 777,
+          "end_line": 779
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        }
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "mode": "keyword",
+      "latency_ms": 33.51259999908507,
+      "hits": []
+    },
+    {
+      "question_id": "Q12",
+      "mode": "semantic",
+      "latency_ms": 28.234899997187313,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 2255,
+          "end_line": 2274
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.get_redirect_target",
+          "start_line": 107,
+          "end_line": 125
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 211,
+          "end_line": 236
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.resolve_redirects",
+          "start_line": 265,
+          "end_line": 280
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 341,
+          "end_line": 353
+        }
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "mode": "structural",
+      "latency_ms": 8.833899999444839,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        }
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "mode": "hybrid",
+      "latency_ms": 80.37850000255276,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.session",
+          "start_line": 819,
+          "end_line": 831
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 2255,
+          "end_line": 2274
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.get_redirect_target",
+          "start_line": 107,
+          "end_line": 125
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 211,
+          "end_line": 236
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.resolve_redirects",
+          "start_line": 265,
+          "end_line": 280
+        }
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "mode": "keyword",
+      "latency_ms": 23.636999998416286,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 313,
+          "end_line": 345
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 346,
+          "end_line": 383
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 384,
+          "end_line": 415
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 416,
+          "end_line": 446
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 447,
+          "end_line": 477
+        }
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "mode": "semantic",
+      "latency_ms": 25.240799997845897,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 346,
+          "end_line": 383
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.test_prepared_copy",
+          "start_line": 2657,
+          "end_line": 2683
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 313,
+          "end_line": 345
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 1541,
+          "end_line": 1574
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Request.prepare",
+          "start_line": 295,
+          "end_line": 310
+        }
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "mode": "structural",
+      "latency_ms": 21.369400001276517,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.copy",
+          "start_line": 382,
+          "end_line": 391
+        }
+      ]
+    },
+    {
+      "question_id": "Q13",
+      "mode": "hybrid",
+      "latency_ms": 70.9906999982195,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.copy",
+          "start_line": 382,
+          "end_line": 391
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 313,
+          "end_line": 345
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.test_prepared_copy",
+          "start_line": 2657,
+          "end_line": 2683
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 478,
+          "end_line": 509
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 572,
+          "end_line": 596
+        }
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "mode": "keyword",
+      "latency_ms": 35.090999997919425,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepare_request_with_bytestring_url",
+          "start_line": 1222,
+          "end_line": 1226
+        }
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "mode": "semantic",
+      "latency_ms": 29.260699997394113,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 416,
+          "end_line": 446
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.MissingSchema",
+          "start_line": 99,
+          "end_line": 100
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.prepare_url",
+          "start_line": 466,
+          "end_line": 481
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestPreparingURLs",
+          "start_line": 2796,
+          "end_line": 2805
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.prepend_scheme_if_needed",
+          "start_line": 979,
+          "end_line": 1005
+        }
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "mode": "structural",
+      "latency_ms": 9.379899998748442,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q14",
+      "mode": "hybrid",
+      "latency_ms": 71.67160000244621,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepare_request_with_bytestring_url",
+          "start_line": 1222,
+          "end_line": 1226
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 416,
+          "end_line": 446
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.MissingSchema",
+          "start_line": 99,
+          "end_line": 100
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "mode": "keyword",
+      "latency_ms": 56.63470000217785,
+      "hits": []
+    },
+    {
+      "question_id": "Q15",
+      "mode": "semantic",
+      "latency_ms": 44.05180000321707,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.prepare_body",
+          "start_line": 494,
+          "end_line": 529
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.prepare_body",
+          "start_line": 558,
+          "end_line": 570
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Request",
+          "start_line": 231,
+          "end_line": 257
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 346,
+          "end_line": 383
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 572,
+          "end_line": 596
+        }
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "mode": "structural",
+      "latency_ms": 19.00249999744119,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "mode": "hybrid",
+      "latency_ms": 96.55869999915012,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.prepare_body",
+          "start_line": 494,
+          "end_line": 529
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.prepare_body",
+          "start_line": 558,
+          "end_line": 570
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Request",
+          "start_line": 231,
+          "end_line": 257
+        }
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "mode": "keyword",
+      "latency_ms": 46.26129999815021,
+      "hits": []
+    },
+    {
+      "question_id": "Q16",
+      "mode": "semantic",
+      "latency_ms": 30.96480000021984,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 572,
+          "end_line": 596
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 597,
+          "end_line": 623
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 2206,
+          "end_line": 2228
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin.rebuild_auth",
+          "start_line": 282,
+          "end_line": 300
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 346,
+          "end_line": 383
+        }
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "mode": "structural",
+      "latency_ms": 8.467700001347112,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "mode": "hybrid",
+      "latency_ms": 73.37689999985741,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 572,
+          "end_line": 596
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 597,
+          "end_line": 623
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests",
+          "start_line": 2206,
+          "end_line": 2228
+        }
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "mode": "keyword",
+      "latency_ms": 34.49869999894872,
+      "hits": []
+    },
+    {
+      "question_id": "Q17",
+      "mode": "semantic",
+      "latency_ms": 28.551400002470473,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 799,
+          "end_line": 821
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 852,
+          "end_line": 855
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 822,
+          "end_line": 851
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_lines",
+          "start_line": 857,
+          "end_line": 888
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 890,
+          "end_line": 910
+        }
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "mode": "structural",
+      "latency_ms": 22.279999997408595,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 799,
+          "end_line": 855
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_POSTBIN_SEEKED_OBJECT_WITH_NO_ITER.TestStream.read",
+          "start_line": 841,
+          "end_line": 848
+        }
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "mode": "hybrid",
+      "latency_ms": 86.16690000053495,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 799,
+          "end_line": 855
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_POSTBIN_SEEKED_OBJECT_WITH_NO_ITER.TestStream.read",
+          "start_line": 841,
+          "end_line": 848
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_lines",
+          "start_line": 857,
+          "end_line": 888
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 890,
+          "end_line": 910
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_chunked_encoding_error.incomplete_chunked_response_handler",
+          "start_line": 42,
+          "end_line": 51
+        }
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "mode": "keyword",
+      "latency_ms": 43.57919999893056,
+      "hits": []
+    },
+    {
+      "question_id": "Q18",
+      "mode": "semantic",
+      "latency_ms": 32.66699999949196,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 852,
+          "end_line": 889
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 822,
+          "end_line": 851
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 799,
+          "end_line": 821
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_chunked_encoding_error",
+          "start_line": 39,
+          "end_line": 60
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_response_chunk_size_type",
+          "start_line": 1474,
+          "end_line": 1491
+        }
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "mode": "structural",
+      "latency_ms": 8.51890000194544,
+      "hits": []
+    },
+    {
+      "question_id": "Q18",
+      "mode": "hybrid",
+      "latency_ms": 81.89130000027944,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 852,
+          "end_line": 889
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 822,
+          "end_line": 851
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.iter_content",
+          "start_line": 799,
+          "end_line": 821
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_chunked_encoding_error",
+          "start_line": 39,
+          "end_line": 60
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_response_chunk_size_type",
+          "start_line": 1474,
+          "end_line": 1491
+        }
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "mode": "keyword",
+      "latency_ms": 46.98690000077477,
+      "hits": []
+    },
+    {
+      "question_id": "Q19",
+      "mode": "semantic",
+      "latency_ms": 30.147100002068328,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 935,
+          "end_line": 956
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 976,
+          "end_line": 1007
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.ContentDecodingError",
+          "start_line": 123,
+          "end_line": 124
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.JSONDecodeError",
+          "start_line": 31,
+          "end_line": 52
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 510,
+          "end_line": 540
+        }
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "mode": "structural",
+      "latency_ms": 8.181799999874784,
+      "hits": []
+    },
+    {
+      "question_id": "Q19",
+      "mode": "hybrid",
+      "latency_ms": 78.40560000113328,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 935,
+          "end_line": 956
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 976,
+          "end_line": 1007
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.ContentDecodingError",
+          "start_line": 123,
+          "end_line": 124
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.JSONDecodeError",
+          "start_line": 31,
+          "end_line": 52
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 510,
+          "end_line": 540
+        }
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "mode": "keyword",
+      "latency_ms": 30.237599999964004,
+      "hits": []
+    },
+    {
+      "question_id": "Q20",
+      "mode": "semantic",
+      "latency_ms": 25.106000000960194,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 890,
+          "end_line": 910
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 797,
+          "end_line": 821
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 703,
+          "end_line": 737
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_rewind_partially_read_body",
+          "start_line": 1986,
+          "end_line": 1998
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.__init__",
+          "start_line": 658,
+          "end_line": 684
+        }
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "mode": "structural",
+      "latency_ms": 18.314799999643583,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.content",
+          "start_line": 890,
+          "end_line": 907
+        }
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "mode": "hybrid",
+      "latency_ms": 77.5919999978214,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.content",
+          "start_line": 890,
+          "end_line": 907
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 797,
+          "end_line": 821
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 703,
+          "end_line": 737
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_rewind_partially_read_body",
+          "start_line": 1986,
+          "end_line": 1998
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.__init__",
+          "start_line": 658,
+          "end_line": 684
+        }
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "mode": "keyword",
+      "latency_ms": 29.448100001900457,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_unconsumed_session_response_closes_connection",
+          "start_line": 2137,
+          "end_line": 2144
+        }
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "mode": "semantic",
+      "latency_ms": 23.392899998725625,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.close",
+          "start_line": 1028,
+          "end_line": 1039
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 44,
+          "end_line": 59
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_unconsumed_session_response_closes_connection",
+          "start_line": 2137,
+          "end_line": 2144
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 186,
+          "end_line": 210
+        },
+        {
+          "rank": 5,
+          "path": "tests/testserver/server.py",
+          "symbol": "tests.testserver.server.Server._handle_requests",
+          "start_line": 94,
+          "end_line": 103
+        }
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "mode": "structural",
+      "latency_ms": 8.263899999292335,
+      "hits": []
+    },
+    {
+      "question_id": "Q21",
+      "mode": "hybrid",
+      "latency_ms": 60.24919999981648,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_unconsumed_session_response_closes_connection",
+          "start_line": 2137,
+          "end_line": 2144
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.close",
+          "start_line": 1028,
+          "end_line": 1039
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 44,
+          "end_line": 59
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.SessionRedirectMixin",
+          "start_line": 186,
+          "end_line": 210
+        },
+        {
+          "rank": 5,
+          "path": "tests/testserver/server.py",
+          "symbol": "tests.testserver.server.Server._handle_requests",
+          "start_line": 94,
+          "end_line": 103
+        }
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "mode": "keyword",
+      "latency_ms": 55.54169999959413,
+      "hits": []
+    },
+    {
+      "question_id": "Q22",
+      "mode": "semantic",
+      "latency_ms": 37.75379999933648,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 359,
+          "end_line": 373
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 640,
+          "end_line": 676
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 677,
+          "end_line": 702
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/cookies.py",
+          "symbol": "src.requests.cookies.MockResponse",
+          "start_line": 103,
+          "end_line": 121
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 673,
+          "end_line": 696
+        }
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "mode": "structural",
+      "latency_ms": 9.897199997794814,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/cookies.py",
+          "symbol": "src.requests.cookies.RequestsCookieJar.copy",
+          "start_line": 428,
+          "end_line": 433
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.copy",
+          "start_line": 382,
+          "end_line": 391
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/structures.py",
+          "symbol": "src.requests.structures.CaseInsensitiveDict.copy",
+          "start_line": 76,
+          "end_line": 77
+        }
+      ]
+    },
+    {
+      "question_id": "Q22",
+      "mode": "hybrid",
+      "latency_ms": 81.23580000028596,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest.copy",
+          "start_line": 382,
+          "end_line": 391
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 359,
+          "end_line": 373
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/cookies.py",
+          "symbol": "src.requests.cookies.RequestsCookieJar.copy",
+          "start_line": 428,
+          "end_line": 433
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 640,
+          "end_line": 676
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/structures.py",
+          "symbol": "src.requests.structures.CaseInsensitiveDict.copy",
+          "start_line": 76,
+          "end_line": 77
+        }
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "mode": "keyword",
+      "latency_ms": 28.04169999944861,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.test_urllib3_pool_connection_closed",
+          "start_line": 2696,
+          "end_line": 2703
+        }
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "mode": "semantic",
+      "latency_ms": 24.481500000547385,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 144,
+          "end_line": 167
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 168,
+          "end_line": 206
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 207,
+          "end_line": 234
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 418,
+          "end_line": 423
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 473,
+          "end_line": 497
+        }
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "mode": "structural",
+      "latency_ms": 7.993499999429332,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 143,
+          "end_line": 696
+        }
+      ]
+    },
+    {
+      "question_id": "Q23",
+      "mode": "hybrid",
+      "latency_ms": 53.21420000109356,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.test_urllib3_pool_connection_closed",
+          "start_line": 2696,
+          "end_line": 2703
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 143,
+          "end_line": 696
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters._urllib3_request_context",
+          "start_line": 105,
+          "end_line": 110
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters._urllib3_request_context",
+          "start_line": 76,
+          "end_line": 104
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session",
+          "start_line": 767,
+          "end_line": 798
+        }
+      ]
+    },
+    {
+      "question_id": "Q24",
+      "mode": "keyword",
+      "latency_ms": 29.785700000502402,
+      "hits": []
+    },
+    {
+      "question_id": "Q24",
+      "mode": "semantic",
+      "latency_ms": 23.078000001987675,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 641,
+          "end_line": 672
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 673,
+          "end_line": 696
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 144,
+          "end_line": 167
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 610,
+          "end_line": 640
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestTimeout",
+          "start_line": 2483,
+          "end_line": 2503
+        }
+      ]
+    },
+    {
+      "question_id": "Q24",
+      "mode": "structural",
+      "latency_ms": 7.2379000012006145,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_POSTBIN_SEEKED_OBJECT_WITH_NO_ITER.TestStream.read",
+          "start_line": 841,
+          "end_line": 848
+        }
+      ]
+    },
+    {
+      "question_id": "Q24",
+      "mode": "hybrid",
+      "latency_ms": 60.5271000022185,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 641,
+          "end_line": 672
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_POSTBIN_SEEKED_OBJECT_WITH_NO_ITER.TestStream.read",
+          "start_line": 841,
+          "end_line": 848
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 673,
+          "end_line": 696
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter",
+          "start_line": 144,
+          "end_line": 167
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.send",
+          "start_line": 610,
+          "end_line": 640
+        }
+      ]
+    },
+    {
+      "question_id": "Q25",
+      "mode": "keyword",
+      "latency_ms": 35.197599998355145,
+      "hits": []
+    },
+    {
+      "question_id": "Q25",
+      "mode": "semantic",
+      "latency_ms": 26.6775999989477,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.request_url",
+          "start_line": 523,
+          "end_line": 549
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.request_url",
+          "start_line": 550,
+          "end_line": 553
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.resolve_proxies",
+          "start_line": 854,
+          "end_line": 878
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/exceptions.py",
+          "symbol": "src.requests.exceptions.InvalidProxyURL",
+          "start_line": 115,
+          "end_line": 116
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.should_bypass_proxies",
+          "start_line": 755,
+          "end_line": 785
+        }
+      ]
+    },
+    {
+      "question_id": "Q25",
+      "mode": "structural",
+      "latency_ms": 7.93599999815342,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q25",
+      "mode": "hybrid",
+      "latency_ms": 75.92040000236011,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.request_url",
+          "start_line": 523,
+          "end_line": 549
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/adapters.py",
+          "symbol": "src.requests.adapters.HTTPAdapter.request_url",
+          "start_line": 550,
+          "end_line": 553
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.resolve_proxies",
+          "start_line": 854,
+          "end_line": 878
+        }
+      ]
+    },
+    {
+      "question_id": "Q26",
+      "mode": "keyword",
+      "latency_ms": 28.768700001819525,
+      "hits": []
+    },
+    {
+      "question_id": "Q26",
+      "mode": "semantic",
+      "latency_ms": 22.141299999930197,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth.HTTPBasicAuth",
+          "start_line": 76,
+          "end_line": 96
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth._basic_auth_str",
+          "start_line": 25,
+          "end_line": 45
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth.HTTPProxyAuth.__call__",
+          "start_line": 102,
+          "end_line": 104
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_set_basicauth",
+          "start_line": 544,
+          "end_line": 560
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth._basic_auth_str",
+          "start_line": 46,
+          "end_line": 66
+        }
+      ]
+    },
+    {
+      "question_id": "Q26",
+      "mode": "structural",
+      "latency_ms": 7.497699996747542,
+      "hits": []
+    },
+    {
+      "question_id": "Q26",
+      "mode": "hybrid",
+      "latency_ms": 56.55769999793847,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth.HTTPBasicAuth",
+          "start_line": 76,
+          "end_line": 96
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth._basic_auth_str",
+          "start_line": 25,
+          "end_line": 45
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth.HTTPProxyAuth.__call__",
+          "start_line": 102,
+          "end_line": 104
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_set_basicauth",
+          "start_line": 544,
+          "end_line": 560
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth._basic_auth_str",
+          "start_line": 46,
+          "end_line": 66
+        }
+      ]
+    },
+    {
+      "question_id": "Q27",
+      "mode": "keyword",
+      "latency_ms": 27.95920000062324,
+      "hits": []
+    },
+    {
+      "question_id": "Q27",
+      "mode": "semantic",
+      "latency_ms": 21.775700002763188,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_only_sent_once",
+          "start_line": 192,
+          "end_line": 215
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_count_reset_on_redirect",
+          "start_line": 152,
+          "end_line": 178
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_only_sent_once",
+          "start_line": 216,
+          "end_line": 235
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_count_reset_on_redirect",
+          "start_line": 127,
+          "end_line": 151
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/auth.py",
+          "symbol": "src.requests.auth.HTTPDigestAuth.handle_401",
+          "start_line": 241,
+          "end_line": 268
+        }
+      ]
+    },
+    {
+      "question_id": "Q27",
+      "mode": "structural",
+      "latency_ms": 7.833899999241112,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        }
+      ]
+    },
+    {
+      "question_id": "Q27",
+      "mode": "hybrid",
+      "latency_ms": 56.81240000194521,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/api.py",
+          "symbol": "src.requests.api.request",
+          "start_line": 14,
+          "end_line": 59
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_only_sent_once",
+          "start_line": 192,
+          "end_line": 215
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/sessions.py",
+          "symbol": "src.requests.sessions.Session.request",
+          "start_line": 500,
+          "end_line": 591
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_count_reset_on_redirect",
+          "start_line": 152,
+          "end_line": 178
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_lowlevel.py",
+          "symbol": "tests.test_lowlevel.test_digestauth_401_only_sent_once",
+          "start_line": 216,
+          "end_line": 235
+        }
+      ]
+    },
+    {
+      "question_id": "Q28",
+      "mode": "keyword",
+      "latency_ms": 36.629499998525716,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.test_should_bypass_proxies_no_proxy",
+          "start_line": 812,
+          "end_line": 831
+        }
+      ]
+    },
+    {
+      "question_id": "Q28",
+      "mode": "semantic",
+      "latency_ms": 23.448799998732284,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.should_bypass_proxies",
+          "start_line": 755,
+          "end_line": 785
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.should_bypass_proxies",
+          "start_line": 786,
+          "end_line": 813
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.test_should_bypass_proxies_no_proxy",
+          "start_line": 812,
+          "end_line": 831
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.test_should_bypass_proxies",
+          "start_line": 731,
+          "end_line": 758
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.proxy_bypass",
+          "start_line": 115,
+          "end_line": 124
+        }
+      ]
+    },
+    {
+      "question_id": "Q28",
+      "mode": "structural",
+      "latency_ms": 7.517500001995359,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.TestGetEnvironProxies.no_proxy",
+          "start_line": 215,
+          "end_line": 219
+        }
+      ]
+    },
+    {
+      "question_id": "Q28",
+      "mode": "hybrid",
+      "latency_ms": 64.99540000004345,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.test_should_bypass_proxies_no_proxy",
+          "start_line": 812,
+          "end_line": 831
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.TestGetEnvironProxies.no_proxy",
+          "start_line": 215,
+          "end_line": 219
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.should_bypass_proxies",
+          "start_line": 755,
+          "end_line": 785
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.should_bypass_proxies",
+          "start_line": 786,
+          "end_line": 813
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_utils.py",
+          "symbol": "tests.test_utils.test_should_bypass_proxies",
+          "start_line": 731,
+          "end_line": 758
+        }
+      ]
+    },
+    {
+      "question_id": "Q29",
+      "mode": "keyword",
+      "latency_ms": 31.90809999796329,
+      "hits": []
+    },
+    {
+      "question_id": "Q29",
+      "mode": "semantic",
+      "latency_ms": 25.018500000442145,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 911,
+          "end_line": 934
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.__init__",
+          "start_line": 658,
+          "end_line": 684
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 957,
+          "end_line": 975
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.get_encoding_from_headers",
+          "start_line": 529,
+          "end_line": 551
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_response_decode_unicode",
+          "start_line": 1434,
+          "end_line": 1451
+        }
+      ]
+    },
+    {
+      "question_id": "Q29",
+      "mode": "structural",
+      "latency_ms": 7.173400001192931,
+      "hits": []
+    },
+    {
+      "question_id": "Q29",
+      "mode": "hybrid",
+      "latency_ms": 59.6555999982229,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 911,
+          "end_line": 934
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response.__init__",
+          "start_line": 658,
+          "end_line": 684
+        },
+        {
+          "rank": 3,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.Response",
+          "start_line": 957,
+          "end_line": 975
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/utils.py",
+          "symbol": "src.requests.utils.get_encoding_from_headers",
+          "start_line": 529,
+          "end_line": 551
+        },
+        {
+          "rank": 5,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_response_decode_unicode",
+          "start_line": 1434,
+          "end_line": 1451
+        }
+      ]
+    },
+    {
+      "question_id": "Q30",
+      "mode": "keyword",
+      "latency_ms": 35.359199999220436,
+      "hits": []
+    },
+    {
+      "question_id": "Q30",
+      "mode": "semantic",
+      "latency_ms": 23.869399999966845,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.RequestHooksMixin",
+          "start_line": 206,
+          "end_line": 227
+        },
+        {
+          "rank": 2,
+          "path": "src/requests/hooks.py",
+          "symbol": "src.requests.hooks.default_hooks",
+          "start_line": 15,
+          "end_line": 16
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks",
+          "start_line": 1166,
+          "end_line": 1175
+        },
+        {
+          "rank": 4,
+          "path": "src/requests/hooks.py",
+          "symbol": "src.requests.hooks.dispatch_hook",
+          "start_line": 22,
+          "end_line": 33
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.PreparedRequest",
+          "start_line": 624,
+          "end_line": 637
+        }
+      ]
+    },
+    {
+      "question_id": "Q30",
+      "mode": "structural",
+      "latency_ms": 7.893599999079015,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_hooks.py",
+          "symbol": "tests.test_hooks.hook",
+          "start_line": 6,
+          "end_line": 7
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_hook_receives_request_arguments.hook",
+          "start_line": 1157,
+          "end_line": 1159
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks.hook",
+          "start_line": 1167,
+          "end_line": 1168
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepared_request_hook.hook",
+          "start_line": 1192,
+          "end_line": 1194
+        },
+        {
+          "rank": 5,
+          "path": "tests/testserver/server.py",
+          "symbol": "tests.testserver.server.Server.run",
+          "start_line": 67,
+          "end_line": 80
+        }
+      ]
+    },
+    {
+      "question_id": "Q30",
+      "mode": "hybrid",
+      "latency_ms": 84.77279999715392,
+      "hits": [
+        {
+          "rank": 1,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks.hook",
+          "start_line": 1167,
+          "end_line": 1168
+        },
+        {
+          "rank": 2,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_prepared_request_hook.hook",
+          "start_line": 1192,
+          "end_line": 1194
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_requests.py",
+          "symbol": "tests.test_requests.TestRequests.test_hook_receives_request_arguments.hook",
+          "start_line": 1157,
+          "end_line": 1159
+        },
+        {
+          "rank": 4,
+          "path": "tests/testserver/server.py",
+          "symbol": "tests.testserver.server.Server.run",
+          "start_line": 67,
+          "end_line": 80
+        },
+        {
+          "rank": 5,
+          "path": "src/requests/models.py",
+          "symbol": "src.requests.models.RequestHooksMixin",
+          "start_line": 206,
+          "end_line": 227
+        }
+      ]
+    }
+  ]
+}
